@@ -1,0 +1,328 @@
+"use client";
+
+import React from "react";
+
+interface LandingProps {
+  onOpenAuth: () => void;
+}
+
+export default function LandingPage({ onOpenAuth }: LandingProps) {
+  return (
+    <div className="min-h-screen bg-[#090B10] bg-[radial-gradient(ellipse_at_top,_rgba(251,191,36,0.05),_transparent_50%)] text-slate-100 flex flex-col">
+      {/* NAVBAR */}
+      <header className="sticky top-0 z-40 bg-[#090B10] bg-[radial-gradient(ellipse_at_top,_rgba(251,191,36,0.05),_transparent_50%)]/85 backdrop-blur border-b border-[#232938]">
+        <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center font-black text-white text-sm">
+              TN
+            </div>
+            <span className="text-base font-extrabold tracking-wider text-white">
+              TRADE<span className="text-amber-400">NOVA</span>
+            </span>
+          </div>
+
+          <nav className="hidden md:flex items-center gap-7 text-xs font-medium text-slate-300">
+            <a href="#features" className="hover:text-white transition">Features</a>
+            <a href="#pricing" className="hover:text-white transition">Pricing</a>
+            <a href="#faq" className="hover:text-white transition">FAQ</a>
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <button
+              onClick={onOpenAuth}
+              className="px-4 py-2 rounded-xl text-xs font-semibold text-[#F8FAFC] hover:text-white transition"
+            >
+              Login
+            </button>
+            <button
+              onClick={onOpenAuth}
+              className="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-yellow-400 hover:to-amber-300 shadow-lg shadow-amber-400/25 text-slate-950 transition shadow-lg shadow-amber-500/10"
+            >
+              Get Started
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* HERO SECTION */}
+      <section className="max-w-6xl mx-auto px-5 pt-16 pb-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="space-y-6">
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            Live Gold (XAUUSD) Institutional Setups
+          </span>
+
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-white leading-tight tracking-tight">
+            Trade Gold with{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-sky-400">
+              Precision & Structure
+            </span>
+          </h1>
+
+          <p className="text-sm sm:text-base text-slate-400 leading-relaxed max-w-xl">
+            Get real-time XAUUSD self-trade signals with exact entry zones, SL &
+            TP targets, Saturday live market classes, and instant Telegram
+            alerts — all inside one clean dashboard.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-4 pt-2">
+            <button
+              onClick={onOpenAuth}
+              className="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-yellow-400 hover:to-amber-300 shadow-lg shadow-amber-400/25 text-slate-950 font-bold text-sm transition shadow-lg shadow-amber-500/15"
+            >
+              Access Dashboard →
+            </button>
+            <a
+              href="#pricing"
+              className="px-6 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-white font-semibold text-sm transition"
+            >
+              View Plans
+            </a>
+          </div>
+
+          <div className="grid grid-cols-3 gap-4 pt-6 border-t border-[#232938] max-w-md">
+            <div>
+              <p className="text-xl font-extrabold text-white">XAUUSD</p>
+              <p className="text-[11px] text-slate-400">Focused Gold Setups</p>
+            </div>
+            <div>
+              <p className="text-xl font-extrabold text-emerald-400">Live</p>
+              <p className="text-[11px] text-slate-400">Saturday Classes</p>
+            </div>
+            <div>
+              <p className="text-xl font-extrabold text-amber-400">24/7</p>
+              <p className="text-[11px] text-slate-400">Telegram Alerts</p>
+            </div>
+          </div>
+        </div>
+
+        {/* HERO SIGNAL PREVIEW CARD */}
+        <div className="bg-[#111C33] border border-[#232938] rounded-3xl p-6 shadow-2xl space-y-4">
+          <div className="flex items-center justify-between text-xs text-slate-400">
+            <span className="font-semibold text-[#F8FAFC]">
+              Live Signal Preview
+            </span>
+            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-semibold">
+              ACTIVE
+            </span>
+          </div>
+
+          <div className="rounded-2xl overflow-hidden border border-slate-700/80 bg-[#0E1119]">
+            <div className="px-5 py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 flex items-center justify-between">
+              <span className="text-lg font-extrabold text-white">XAUUSD</span>
+              <span className="px-3 py-1 rounded-md bg-emerald-500 text-slate-950 text-xs font-extrabold">
+                BUY
+              </span>
+            </div>
+            <div className="p-5 space-y-3 text-xs">
+              <div>
+                <p className="text-slate-400">Entry Zone</p>
+                <p className="text-lg font-bold text-white mt-0.5">
+                  2645.50 - 2648.00
+                </p>
+              </div>
+              <div className="space-y-2 pt-3 border-t border-[#232938]">
+                <div className="flex justify-between">
+                  <span className="text-slate-400">Stop Loss</span>
+                  <span className="font-bold text-rose-400">SL: 2635.00</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-slate-400">Take Profit 1</span>
+                  <span className="font-bold text-emerald-400">
+                    TP1: 2662.00
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-slate-400">Take Profit 2</span>
+                  <span className="font-bold text-emerald-400">
+                    TP2: 2680.00
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p className="text-[11px] text-slate-400 text-center">
+            Example setup. Upgrade to PRO inside the dashboard for live entries.
+          </p>
+        </div>
+      </section>
+
+      {/* FEATURES */}
+      <section
+        id="features"
+        className="border-t border-[#232938] bg-[#12151F]/40 py-20"
+      >
+        <div className="max-w-6xl mx-auto px-5 space-y-10">
+          <div className="text-center max-w-xl mx-auto space-y-2">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+              Everything You Need to Trade Gold
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-400">
+              Built for disciplined traders who want clear levels, structured
+              education, and zero noise.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              {
+                icon: "📈",
+                title: "Self Trade Signals",
+                desc: "Exact XAUUSD entry zone, stop loss, and multiple take-profit targets updated live.",
+              },
+              {
+                icon: "🎓",
+                title: "Saturday Live Classes",
+                desc: "Weekly live market breakdown sessions plus full access to previous recordings.",
+              },
+              {
+                icon: "✈",
+                title: "Telegram Auto-Alerts",
+                desc: "Never miss a setup — every published signal reaches our Telegram community instantly.",
+              },
+              {
+                icon: "🏦",
+                title: "Official Broker Partner",
+                desc: "Direct verified broker onboarding links and IB support right from your dashboard.",
+              },
+            ].map((f) => (
+              <div
+                key={f.title}
+                className="p-6 rounded-2xl bg-[#111C33] border border-[#232938] space-y-3"
+              >
+                <div className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-lg">
+                  {f.icon}
+                </div>
+                <h3 className="text-sm font-bold text-white">{f.title}</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  {f.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PRICING */}
+      <section id="pricing" className="py-20 max-w-5xl mx-auto px-5 w-full">
+        <div className="text-center space-y-2 mb-12">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+            Simple, Transparent Pricing
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-400">
+            Start free and upgrade to PRO anytime via Razorpay.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="p-7 rounded-3xl bg-[#111C33] border border-[#232938] flex flex-col justify-between space-y-6">
+            <div className="space-y-4">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                Free Tier
+              </span>
+              <p className="text-4xl font-extrabold text-white">
+                ₹0 <span className="text-xs font-normal text-slate-400">/ forever</span>
+              </p>
+              <ul className="space-y-2.5 text-xs text-slate-300">
+                <li>✓ Dashboard & Live XAUUSD TradingView Chart</li>
+                <li>✓ Official Broker Partner Links</li>
+                <li>✓ Free Telegram Community Access</li>
+                <li>✓ Signal Performance & Win-Rate Stats</li>
+              </ul>
+            </div>
+            <button
+              onClick={onOpenAuth}
+              className="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition"
+            >
+              Create Free Account
+            </button>
+          </div>
+
+          <div className="p-7 rounded-3xl bg-gradient-to-b from-[#162442] to-[#111C33] border border-amber-400/50 flex flex-col justify-between space-y-6 shadow-xl shadow-amber-500/5">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
+                  PRO Plan
+                </span>
+                <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold">
+                  MOST POPULAR
+                </span>
+              </div>
+              <p className="text-4xl font-extrabold text-white">
+                ₹60.00{" "}
+                <span className="text-xs font-normal text-slate-400">/ month</span>
+              </p>
+              <ul className="space-y-2.5 text-xs text-[#F8FAFC]">
+                <li>✓ Full XAUUSD Entry Zones, SL, TP1 & TP2</li>
+                <li>✓ Saturday Live Trading Masterclasses</li>
+                <li>✓ All Previous Class Recordings</li>
+                <li>✓ Priority Telegram Signal Alerts</li>
+              </ul>
+            </div>
+            <button
+              onClick={onOpenAuth}
+              className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-yellow-400 hover:to-amber-300 shadow-lg shadow-amber-400/25 text-slate-950 text-xs font-extrabold transition"
+            >
+              Upgrade to PRO →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section
+        id="faq"
+        className="border-t border-[#232938] bg-[#12151F]/40 py-16"
+      >
+        <div className="max-w-4xl mx-auto px-5 space-y-8">
+          <h2 className="text-2xl font-extrabold text-white text-center">
+            Frequently Asked Questions
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {[
+              {
+                q: "How do I receive XAUUSD signals?",
+                a: "All active signals appear live inside your TradeNova dashboard and are broadcast simultaneously to Telegram.",
+              },
+              {
+                q: "When are live trading classes held?",
+                a: "Live sessions are scheduled every Saturday. If you miss one, the recording is uploaded directly to your dashboard.",
+              },
+              {
+                q: "How do I upgrade to PRO?",
+                a: "Log in to your dashboard and click Upgrade to PRO. Instant activation via Razorpay (UPI, Cards, NetBanking).",
+              },
+              {
+                q: "Do I need a specific broker?",
+                a: "You can trade on any broker, or use our official partner link under My Account for dedicated IB support.",
+              },
+            ].map((item) => (
+              <div
+                key={item.q}
+                className="p-5 rounded-2xl bg-[#111C33] border border-[#232938] space-y-2"
+              >
+                <h3 className="text-xs font-bold text-white">{item.q}</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  {item.a}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="mt-auto border-t border-[#232938] py-8 px-5">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
+          <p>© 2026 TradeNova. All rights reserved. • <a href="/terms" className="text-amber-400 hover:underline">Terms & Conditions</a></p>
+          <p className="text-center sm:text-right max-w-lg">
+            Risk Disclaimer: Trading Gold (XAUUSD) and Forex involves
+            significant risk. All signals and classes are for educational
+            purposes only.
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}

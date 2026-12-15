@@ -1,0 +1,103 @@
+import Link from "next/link";
+
+export default function TermsPage() {
+  return (
+    <div className="min-h-screen bg-[#090B10] text-[#F8FAFC] py-12 px-5">
+      <div className="max-w-4xl mx-auto">
+        <div className="flex items-center justify-between mb-8 border-b border-[#232938] pb-5">
+          <div>
+            <h1 className="text-3xl font-bold text-[#FAFAFA]">
+              Terms & <span className="text-amber-400">Conditions</span>
+            </h1>
+            <p className="text-sm text-[#94A3B8] mt-1">
+              Last updated: December 2026 • TradeNova
+            </p>
+          </div>
+          <Link
+            href="/"
+            className="px-4 py-2 rounded-xl bg-[#12151F] border border-[#232938] hover:border-amber-400/40 text-sm font-medium text-[#F8FAFC] transition-all"
+          >
+            ← Back to Home
+          </Link>
+        </div>
+
+        <div className="space-y-6 bg-[#12151F] border border-[#232938] rounded-2xl p-6 sm:p-8 text-sm leading-relaxed text-[#CBD5E1]">
+          <section>
+            <h2 className="text-lg font-semibold text-amber-400 mb-2">
+              1. Educational Purpose & Risk Disclaimer
+            </h2>
+            <p>
+              All Gold (XAUUSD) trade setups, entry zones, stop-loss/take-profit levels,
+              Saturday live classes, and recordings provided on TradeNova are strictly for{" "}
+              <strong className="text-white">educational and informational purposes only</strong>.
+              TradeNova is not a SEBI-registered investment advisor or financial broker.
+              Trading Forex and commodities involves substantial risk of loss. You are solely
+              responsible for your own trading decisions, capital management, and outcomes.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-lg font-semibold text-amber-400 mb-2">
+              2. PRO Subscription & Pricing (₹60.00)
+            </h2>
+            <p>
+              Access to PRO features (complete signal levels, Saturday live sessions, and
+              recorded classes) requires an active PRO subscription priced at ₹60.00,
+              processed securely via Razorpay. Features and pricing may be updated with
+              prior notice to users.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-lg font-semibold text-amber-400 mb-2">
+              3. Refund & Cancellation Policy
+            </h2>
+            <p>
+              Because TradeNova provides instant digital access to live signals and
+              educational content immediately upon payment, all PRO subscription payments
+              are <strong className="text-white">non-refundable</strong> once activated.
+              In case of a duplicate charge or technical billing failure where PRO access
+              was not activated, please contact support within 48 hours with your Razorpay
+              Payment ID for verification and resolution.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-lg font-semibold text-amber-400 mb-2">
+              4. Account Usage & Content Protection
+            </h2>
+            <p>
+              Your TradeNova account is for personal use only. Sharing login credentials,
+              reselling, or redistributing PRO signals, Telegram alerts, or class recordings
+              without written permission will result in immediate account termination
+              without refund.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-lg font-semibold text-amber-400 mb-2">
+              5. Third-Party Broker Partner Links
+            </h2>
+            <p>
+              TradeNova may display referral or IB links to third-party trading brokers.
+              Opening an account with any external broker is completely optional, and
+              TradeNova is not liable for the services, spreads, deposits, or withdrawals
+              managed by third-party brokers.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-lg font-semibold text-amber-400 mb-2">
+              6. Privacy & Data
+            </h2>
+            <p>
+              We collect only essential details (name, email, phone number, and payment
+              status) required to manage your account and subscription. We do not sell or
+              share your personal information with unauthorized third parties.
+            </p>
+          </section>
+        </div>
+      </div>
+    </div>
+  );
+}
