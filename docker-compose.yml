@@ -1,0 +1,67 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: tradenova_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-tradenova}
+      POSTGRES_USER: ${DB_USER:-tradenova_admin}
+      POSTGRES_PASSWORD: ${DB_PASS:-tradenova_secret_123}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: tradenova_n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=0.0.0.0
+      - N8N_PORT=5678
+      - WEBHOOK_URL=http://localhost:5678/
+    volumes:
+      - n8n_data:/home/node/.n8n
+    depends_on:
+      - postgres
+
+  backend:
+    build: ./backend
+    container_name: tradenova_backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: ${DB_NAME:-tradenova}
+      DB_USER: ${DB_USER:-tradenova_admin}
+      DB_PASS: ${DB_PASS:-tradenova_secret_123}
+      JWT_SECRET: ${JWT_SECRET:-tradenova_super_secret_jwt_key_2026}
+      ADMIN_INVITE_CODE: ${ADMIN_INVITE_CODE:-TRADENOVA_ADMIN_2026}
+      N8N_WEBHOOK_URL: http://n8n:5678/webhook/tradenova-payment-success
+      N8N_USER_SYNC_WEBHOOK_URL: http://n8n:5678/webhook/tradenova-master
+      N8N_SIGNAL_WEBHOOK_URL: http://n8n:5678/webhook/tradenova-master
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+    depends_on:
+      - postgres
+      - n8n
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    container_name: tradenova_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  n8n_data:
