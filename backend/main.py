@@ -1135,7 +1135,7 @@ async def telegram_webhook(request: Request):
             "inline_keyboard": [
                 [{"text": "📢 Join Free Signals Channel", "url": "https://t.me/+3ZaY9ztstnY1MmQ1"}],
                 [{"text": "🏦 Open EC Markets Account (WT0TB)", "url": "https://ib.ecmarkets.com/PL/2/WT0TB"}],
-                [{"text": "🌐 Open TradeNova Dashboard", "url": "https://tradenovaofficially.vercel.app"}],
+                [{"text": "🌐 Open TradeNova Dashboard", "url": "https://tradenovaofficially.xyz"}],
             ]
         },
     }
