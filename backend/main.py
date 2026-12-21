@@ -556,6 +556,7 @@ def create_signal(
             )
             pro_users = [dict(r) for r in cur.fetchall()]
         db.commit()
+        _broadcast_signal_to_telegram(sig, db)
     except Exception as exc:
         db.rollback()
         raise HTTPException(status_code=400, detail=str(exc))
@@ -1002,6 +1003,91 @@ import urllib.request as _urllib_req
 
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
 
+
+def _ensure_tg_table(cur):
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS telegram_subscribers (
+            chat_id BIGINT PRIMARY KEY,
+            chat_type TEXT NOT NULL DEFAULT 'private',
+            updated_at TIMESTAMPTZ DEFAULT NOW()
+        )
+    """)
+
+def _save_tg_subscriber(chat_id: int, chat_type: str):
+    try:
+        conn = psycopg2.connect(DATABASE_URL)
+        with conn.cursor() as cur:
+            _ensure_tg_table(cur)
+            cur.execute(
+                """
+                INSERT INTO telegram_subscribers (chat_id, chat_type, updated_at)
+                VALUES (%s, %s, NOW())
+                ON CONFLICT (chat_id) DO UPDATE SET chat_type = EXCLUDED.chat_type, updated_at = NOW()
+                """,
+                (chat_id, chat_type or "private"),
+            )
+        conn.commit()
+        conn.close()
+    except Exception:
+        pass
+
+def _broadcast_signal_to_telegram(sig, db):
+    if not TELEGRAM_BOT_TOKEN:
+        return
+    chat_ids = set()
+    env_ch = os.getenv("TELEGRAM_CHANNEL_ID", "").strip()
+    if env_ch:
+        chat_ids.add(env_ch)
+    try:
+        with db.cursor() as cur:
+            _ensure_tg_table(cur)
+            cur.execute("SELECT chat_id FROM telegram_subscribers")
+            for r in cur.fetchall():
+                chat_ids.add(r["chat_id"] if isinstance(r, dict) else r[0])
+            cur.execute("SELECT telegram_user_id FROM users WHERE telegram_user_id IS NOT NULL AND telegram_user_id <> ''")
+            for r in cur.fetchall():
+                val = r["telegram_user_id"] if isinstance(r, dict) else r[0]
+                if str(val).lstrip("-").isdigit():
+                    chat_ids.add(int(val))
+        db.commit()
+    except Exception:
+        pass
+
+    if not chat_ids:
+        return
+
+    s = sig if isinstance(sig, dict) else {
+        "symbol": sig[1], "direction": sig[2], "entry_zone": sig[3],
+        "stop_loss": sig[4], "tp1": sig[5], "tp2": sig[6],
+        "risk_reward": sig[7], "timeframe": sig[8], "analysis": sig[9],
+    }
+
+    msg_text = (
+        f"🚨 *NEW TRADENOVA SIGNAL* 🚨\n\n"
+        f"📊 *Pair:* {s.get('symbol')}\n"
+        f"📈 *Action:* {s.get('direction')}\n"
+        f"🎯 *Entry:* {s.get('entry_zone')}\n"
+        f"🛑 *Stop Loss:* {s.get('stop_loss')}\n"
+        f"✅ *TP 1:* {s.get('tp1')}\n"
+        f"✅ *TP 2:* {s.get('tp2')}\n"
+        f"⚖️ *R:R:* {s.get('risk_reward') or '-'}\n"
+        f"⏱ *Timeframe:* {s.get('timeframe')}\n\n"
+        f"📝 *Analysis:*\n{s.get('analysis') or 'Trade with proper risk management.'}"
+    )
+
+    for cid in chat_ids:
+        payload = {"chat_id": cid, "text": msg_text, "parse_mode": "Markdown"}
+        req = _urllib_req.Request(
+            f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage",
+            data=_json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            _urllib_req.urlopen(req, timeout=4)
+        except Exception:
+            pass
+
 @app.post("/telegram/webhook")
 async def telegram_webhook(request: Request):
     if not TELEGRAM_BOT_TOKEN:
@@ -1018,6 +1104,7 @@ async def telegram_webhook(request: Request):
 
     if not chat_id:
         return {"ok": True}
+    _save_tg_subscriber(int(chat_id), chat_type)
 
     # Signal broadcast par reply mat karo
     if "tradenova signal" in text_in or "welcome to tradenova" in text_in:
