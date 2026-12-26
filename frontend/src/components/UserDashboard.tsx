@@ -60,6 +60,7 @@ type NavKey =
   | "profile";
 
 const TELEGRAM_URL = "https://t.me/TradeNovaSignals_bot";
+const TELEGRAM_CHANNEL_URL = "https://t.me/+3ZaY9ztstnY1MmQ1";
 const MEET_URL = "https://meet.google.com/pxr-fptp-tmc";
 const BROKER_URL = "https://ib.ecmarkets.com/PL/2/WT0TB";
 
@@ -618,14 +619,24 @@ export default function UserDashboard({
                     </button>
                   )}
 
-                  <a
-                    href={TELEGRAM_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="block w-full py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-center text-xs font-bold text-[#ECE8E1] transition"
-                  >
-                    Open Telegram Alerts →
-                  </a>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <a
+                      href={TELEGRAM_CHANNEL_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="block w-full py-2.5 rounded-xl bg-[#FF5A1F] hover:bg-[#ff6d38] text-center text-xs font-black text-[#17181B] transition"
+                    >
+                      Join Channel →
+                    </a>
+                    <a
+                      href={TELEGRAM_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="block w-full py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-center text-xs font-bold text-[#ECE8E1] transition"
+                    >
+                      Start Signal Bot →
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -994,14 +1005,24 @@ export default function UserDashboard({
             <p className="text-sm text-[#ECE8E1]/70">
               Get real-time XAUUSD entry alerts, Saturday Google Meet class reminders, and instant TP/SL updates directly on your phone.
             </p>
-            <a
-              href={TELEGRAM_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-block px-6 py-3 rounded-full bg-[#FF5A1F] hover:bg-[#ff6d38] text-[#17181B] text-xs font-black uppercase tracking-wider transition"
-            >
-              Join Official Telegram Channel →
-            </a>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={TELEGRAM_CHANNEL_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-block px-6 py-3 rounded-full bg-[#FF5A1F] hover:bg-[#ff6d38] text-[#17181B] text-xs font-black uppercase tracking-wider transition"
+              >
+                Join Official Telegram Channel →
+              </a>
+              <a
+                href={TELEGRAM_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-block px-6 py-3 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-[#ECE8E1] text-xs font-black uppercase tracking-wider transition"
+              >
+                Start Signal Bot (DM Alerts) →
+              </a>
+            </div>
           </div>
         )}
 
